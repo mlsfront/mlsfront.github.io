@@ -1,11 +1,294 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+  <title>Alarme Web - Relógio e Alarmes</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-    
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="app-header">
+    <div class="header-container">
+      <h1 class="app-title">⏰ Alarme Web</h1>
+      <p class="app-subtitle">Relógio, alarmes, cronômetro e temporizador</p>
+    </div>
+  </header>
+
+  <nav class="tab-nav" aria-label="Navegação principal">
+    <div class="tab-list" role="tablist">
+      <button class="tab-button active" role="tab" aria-selected="true" aria-controls="section-relogio" data-tab="relogio" id="tab-relogio">
+        <span aria-hidden="true">🕒</span> Relógio
+      </button>
+      <button class="tab-button" role="tab" aria-selected="false" aria-controls="section-alarmes" data-tab="alarmes" id="tab-alarmes">
+        <span aria-hidden="true">⏰</span> Alarmes
+      </button>
+      <button class="tab-button" role="tab" aria-selected="false" aria-controls="section-cronometro" data-tab="cronometro" id="tab-cronometro">
+        <span aria-hidden="true">⏱️</span> Cronômetro
+      </button>
+      <button class="tab-button" role="tab" aria-selected="false" aria-controls="section-temporizador" data-tab="temporizador" id="tab-temporizador">
+        <span aria-hidden="true">⏳</span> Temporizador
+      </button>
+      <button class="tab-button" role="tab" aria-selected="false" aria-controls="section-historico" data-tab="historico" id="tab-historico">
+        <span aria-hidden="true">📋</span> Histórico
+      </button>
+      <button class="tab-button" role="tab" aria-selected="false" aria-controls="section-configuracoes" data-tab="configuracoes" id="tab-configuracoes">
+        <span aria-hidden="true">⚙️</span> Configurações
+      </button>
+    </div>
+  </nav>
+
+  <main id="conteudo-principal" class="app-main">
+    <!-- ==================== RELÓGIO ==================== -->
+    <section id="section-relogio" class="tab-panel active" role="tabpanel" aria-labelledby="tab-relogio">
+      <div class="clock-section">
+        <div class="clock-mode-buttons" role="group" aria-label="Modo de exibição do relógio">
+          <button class="btn-mode active" id="btn-mode-digital" data-mode="digital">Digital</button>
+          <button class="btn-mode" id="btn-mode-analog" data-mode="analog">Analógico</button>
+          <button class="btn-mode" id="btn-mode-both" data-mode="both">Ambos</button>
+        </div>
+
+        <div id="clock-display-container" class="clock-display-container">
+          <div id="digital-clock" class="digital-clock">
+            <time id="clock-time" class="clock-time">00:00:00</time>
+            <span id="clock-date" class="clock-date">Carregando data...</span>
+          </div>
+
+          <div id="analog-clock" class="analog-clock hidden" aria-label="Relógio analógico">
+            <div class="clock-face">
+              <div class="clock-marking clock-marking-12"></div>
+              <div class="clock-marking clock-marking-1"></div>
+              <div class="clock-marking clock-marking-2"></div>
+              <div class="clock-marking clock-marking-3"></div>
+              <div class="clock-marking clock-marking-4"></div>
+              <div class="clock-marking clock-marking-5"></div>
+              <div class="clock-marking clock-marking-6"></div>
+              <div class="clock-marking clock-marking-7"></div>
+              <div class="clock-marking clock-marking-8"></div>
+              <div class="clock-marking clock-marking-9"></div>
+              <div class="clock-marking clock-marking-10"></div>
+              <div class="clock-marking clock-marking-11"></div>
+              <div class="clock-hand hour-hand" id="hour-hand"></div>
+              <div class="clock-hand minute-hand" id="minute-hand"></div>
+              <div class="clock-hand second-hand" id="second-hand"></div>
+              <div class="clock-center"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="active-alarms-countdown" aria-live="polite">
+          <h2>Próximos disparos</h2>
+          <div id="alarm-countdowns" class="alarm-countdowns">
+            <p class="empty-state">Nenhum alarme ativo configurado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ALARMES ==================== -->
+    <section id="section-alarmes" class="tab-panel" role="tabpanel" aria-labelledby="tab-alarmes" hidden>
+      <div class="section-header">
+        <h2>Alarmes</h2>
+        <button id="btn-add-alarm" class="btn btn-primary">+ Novo Alarme</button>
+      </div>
+
+      <div id="alarm-list" class="alarm-list" aria-live="polite">
+        <!-- Renderizado via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== CRONÔMETRO ==================== -->
+    <section id="section-cronometro" class="tab-panel" role="tabpanel" aria-labelledby="tab-cronometro" hidden>
+      <div class="stopwatch-section">
+        <h2>Cronômetro</h2>
+        <div id="stopwatch-display" class="stopwatch-display" aria-live="polite">00:00:00.00</div>
+        <div class="button-group">
+          <button id="btn-stopwatch-start" class="btn btn-primary">Iniciar</button>
+          <button id="btn-stopwatch-pause" class="btn btn-secondary" disabled>Pausar</button>
+          <button id="btn-stopwatch-reset" class="btn btn-secondary">Zerar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TEMPORIZADOR ==================== -->
+    <section id="section-temporizador" class="tab-panel" role="tabpanel" aria-labelledby="tab-temporizador" hidden>
+      <div class="timer-section">
+        <h2>Temporizador</h2>
+        <div class="timer-inputs">
+          <div class="input-group">
+            <label for="timer-hours">Horas</label>
+            <input type="number" id="timer-hours" min="0" max="99" value="0">
+          </div>
+          <div class="input-group">
+            <label for="timer-minutes">Minutos</label>
+            <input type="number" id="timer-minutes" min="0" max="59" value="0">
+          </div>
+          <div class="input-group">
+            <label for="timer-seconds">Segundos</label>
+            <input type="number" id="timer-seconds" min="0" max="59" value="0">
+          </div>
+        </div>
+        <div id="timer-display" class="timer-display" aria-live="polite">00:00:00</div>
+        <div class="timer-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="timer-silent"> Modo silencioso
+          </label>
+        </div>
+        <div class="button-group">
+          <button id="btn-timer-start" class="btn btn-primary">Iniciar</button>
+          <button id="btn-timer-pause" class="btn btn-secondary" disabled>Pausar</button>
+          <button id="btn-timer-reset" class="btn btn-secondary">Zerar</button>
+          <button id="btn-timer-cancel" class="btn btn-danger">Cancelar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HISTÓRICO ==================== -->
+    <section id="section-historico" class="tab-panel" role="tabpanel" aria-labelledby="tab-historico" hidden>
+      <div class="history-section">
+        <div class="section-header">
+          <h2>Histórico de Ações</h2>
+          <button id="btn-clear-history" class="btn btn-danger">Limpar Histórico</button>
+        </div>
+        <div id="history-list" class="history-list" aria-live="polite">
+          <!-- Renderizado via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONFIGURAÇÕES ==================== -->
+    <section id="section-configuracoes" class="tab-panel" role="tabpanel" aria-labelledby="tab-configuracoes" hidden>
+      <div class="config-section">
+        <h2>Configurações</h2>
+
+        <div class="config-group">
+          <label for="config-theme">Tema visual</label>
+          <select id="config-theme">
+            <option value="light">Claro</option>
+            <option value="dark">Escuro</option>
+            <option value="system">Seguir sistema</option>
+          </select>
+        </div>
+
+        <div class="config-group">
+          <label for="config-clock-mode">Modo de relógio padrão</label>
+          <select id="config-clock-mode">
+            <option value="digital">Digital</option>
+            <option value="analog">Analógico</option>
+            <option value="both">Ambos</option>
+          </select>
+        </div>
+
+        <div class="config-group">
+          <label for="config-sound">Som padrão para alarmes</label>
+          <select id="config-sound">
+            <option value="default">Padrão (alarm.mp3)</option>
+            <!-- Opções adicionais podem ser adicionadas se houver mais sons -->
+          </select>
+          <p class="hint">Você pode usar um som personalizado ao criar/editar um alarme.</p>
+        </div>
+
+        <div class="config-group">
+          <h3>Notificações</h3>
+          <p id="notification-status" class="notification-status">Status: verificando...</p>
+          <button id="btn-request-notification" class="btn btn-secondary">Solicitar permissão</button>
+        </div>
+
+        <div class="config-group">
+          <h3>Limitações</h3>
+          <p class="warning-text">
+            Alarmes em aplicações web podem não funcionar quando o navegador ou dispositivo estiver completamente desligado,
+            dependendo do sistema operacional e do navegador. Mantenha o aplicativo aberto para garantir o disparo.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL DE ALARME ==================== -->
+  <div id="alarm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Novo Alarme</h2>
+        <button id="btn-close-modal" class="btn-close" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="alarm-form" class="alarm-form">
+        <input type="hidden" id="alarm-id" value="">
+        <div class="form-group">
+          <label for="alarm-title">Título</label>
+          <input type="text" id="alarm-title" maxlength="60" placeholder="Ex: Acordar para trabalhar" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="alarm-hour">Hora</label>
+            <input type="number" id="alarm-hour" min="0" max="23" value="7" required>
+          </div>
+          <div class="form-group">
+            <label for="alarm-minute">Minuto</label>
+            <input type="number" id="alarm-minute" min="0" max="59" value="0" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Repetição</label>
+          <div class="days-grid" id="days-grid">
+            <label class="day-checkbox"><input type="checkbox" name="days" value="0"> Dom</label>
+            <label class="day-checkbox"><input type="checkbox" name="days" value="1"> Seg</label>
+            <label class="day-checkbox"><input type="checkbox" name="days" value="2"> Ter</label>
+            <label class="day-checkbox"><input type="checkbox" name="days" value="3"> Qua</label>
+            <label class="day-checkbox"><input type="checkbox" name="days" value="4"> Qui</label>
+            <label class="day-checkbox"><input type="checkbox" name="days" value="5"> Sex</label>
+            <label class="day-checkbox"><input type="checkbox" name="days" value="6"> Sáb</label>
+          </div>
+          <div class="days-actions">
+            <button type="button" id="btn-all-days" class="btn-link">Todos os dias</button>
+            <button type="button" id="btn-once" class="btn-link">Apenas uma vez</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="alarm-sound">Som</label>
+          <select id="alarm-sound">
+            <option value="default">Padrão (alarm.mp3)</option>
+            <option value="uploaded">Som enviado</option>
+          </select>
+          <div class="upload-area">
+            <label for="sound-file" class="btn btn-secondary">Enviar arquivo de áudio</label>
+            <input type="file" id="sound-file" accept="audio/*" class="hidden-file-input">
+            <span id="sound-file-name" class="sound-file-name">Nenhum arquivo enviado</span>
+          </div>
+          <p class="hint">Formatos aceitos dependem do navegador (MP3, WAV, OGG, etc.). O arquivo não é persistido após recarregar a página.</p>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="alarm-silent"> Modo silencioso
+          </label>
+        </div>
+        <div class="button-group modal-buttons">
+          <button type="button" id="btn-test-sound" class="btn btn-secondary">Testar som</button>
+          <button type="button" id="btn-stop-test-sound" class="btn btn-secondary" disabled>Parar som</button>
+          <button type="submit" id="btn-save-alarm" class="btn btn-primary">Salvar</button>
+          <button type="button" id="btn-cancel-modal" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY DE ALARME DISPARANDO ==================== -->
+  <div id="ring-overlay" class="ring-overlay" hidden>
+    <div class="ring-box" role="alertdialog" aria-labelledby="ring-title">
+      <h2 id="ring-title">⏰ Alarme disparando!</h2>
+      <p id="ring-alarm-title" class="ring-alarm-title"></p>
+      <button id="btn-stop-ringing" class="btn btn-danger">Parar Alarme</button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== LIVE REGION ==================== -->
+  <div id="live-region" class="sr-only" aria-live="assertive"></div>
+
+  <script src="assets/js/function.js"></script>
 </body>
 </html>
